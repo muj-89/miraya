@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرايا — محاكاة أضرار المخدرات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #060912;
+  --card: #0d1525;
+  --card2: #101a2e;
+  --blue: #3b82f6;
+  --accent: #00d4ff;
+  --red: #ef4444;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --purple: #8b5cf6;
+  --text: #f1f5f9;
+  --muted: #64748b;
+  --border: #1a2740;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, #0d1f40 0%, #060912 60%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Tajawal', sans-serif;
+  padding: 20px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 600px 300px at 20% 80%, rgba(59,130,246,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 400px at 80% 20%, rgba(0,212,255,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ─── PHONE ─── */
+.phone {
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  border-radius: 50px;
+  border: 1.5px solid #1e2d45;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 8px #0d1525,
+    0 0 0 9px #1a2740,
+    0 0 80px rgba(59,130,246,0.12),
+    0 60px 120px rgba(0,0,0,0.8);
+}
+
+/* Dynamic island */
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  width: 110px; height: 32px;
+  background: #000;
+  border-radius: 16px;
+  z-index: 200;
+}
+
+/* Screen glow */
+.phone::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(59,130,246,0.05) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── SCREENS ─── */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: none;
+  flex-direction: column;
+  scrollbar-width: none;
+}
+.screen.active { display: flex; }
+.screen::-webkit-scrollbar { display: none; }
+
+/* Transition */
+@keyframes screenIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes screenInReverse {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.screen.active { animation: screenIn 0.35s cubic-bezier(0.22,1,0.36,1); }
+.screen.reverse { animation: screenInReverse 0.35s cubic-bezier(0.22,1,0.36,1); }
+
+
+/* ═══════════════════════════════
+   SCREEN 1 — SPLASH
+═══════════════════════════════ */
+#s1 {
+  background: var(--bg);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 70px 32px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background grid */
+#s1::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(40px); }
+}
+
+/* Radial fade over grid */
+#s1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 300px 300px at 50% 40%, transparent 0%, var(--bg) 70%);
+}
+
+#s1 > * { position: relative; z-index: 2; }
+
+/* Logo */
+.logo-wrap {
+  margin: 0 auto 28px;
+  position: relative;
+  width: 120px; height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-ring1, .logo-ring2, .logo-ring3 {
+  position: absolute; border-radius: 50%; border-style: solid;
+}
+.logo-ring1 {
+  inset: 0;
+  border-width: 1px;
+  border-color: rgba(0,212,255,0.5);
+  animation: spinSlow 8s linear infinite;
+}
+.logo-ring2 {
+  inset: 10px;
+  border-width: 1px;
+  border-color: rgba(59,130,246,0.3);
+  animation: spinSlow 6s linear infinite reverse;
+}
+.logo-ring3 {
+  inset: 20px;
+  border-width: 1px;
+  border-color: rgba(0,212,255,0.15);
+  animation: spinSlow 10s linear infinite;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Orbit dot */
+.logo-ring1::after {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  transform: translateX(-50%);
+}
+
+.logo-inner {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0a2040, #1040a0 50%, #0a2040);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 0 30px rgba(0,212,255,0.2), inset 0 0 20px rgba(0,0,0,0.5);
+  position: relative; z-index: 1;
+}
+
+/* Pulse glow */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.15); }
+  50% { box-shadow: 0 0 50px rgba(0,212,255,0.3), 0 0 80px rgba(59,130,246,0.1); }
+}
+.logo-inner { animation: glowPulse 3s ease-in-out infinite; }
+
+.app-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px;
+  background: rgba(0,212,255,0.06);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 20px;
+  font-size: 11px; color: var(--accent); font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+.app-badge::before { content: '●'; font-size: 7px; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.app-name {
+  font-size: 64px; font-weight: 900;
+  color: var(--text);
+  letter-spacing: 8px;
+  line-height: 1;
+  margin-bottom: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-sub {
+  font-size: 14px; color: var(--accent);
+  margin-bottom: 32px; font-weight: 500; letter-spacing: 0.5px;
+}
+
+/* Stats row */
+.splash-stats {
+  display: flex; gap: 12px; margin-bottom: 36px;
+  width: 100%;
+}
+.stat-box {
+  flex: 1;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 8px;
+}
+.stat-num { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.stat-label { font-size: 10px; color: var(--muted); font-weight: 500; }
+
+.splash-desc {
+  font-size: 13.5px; color: var(--muted);
+  line-height: 1.9; margin-bottom: 36px;
+}
+
+.btn-primary {
+  width: 100%; padding: 17px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border: none; border-radius: 18px;
+  color: white; font-size: 16px; font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; margin-bottom: 10px;
+  transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(59,130,246,0.35);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.12), transparent);
+  border-radius: inherit;
+}
+.btn-primary:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(59,130,246,0.25); }
+
+.btn-ghost {
+  width: 100%; padding: 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  color: var(--muted); font-size: 14px; font-weight: 600;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-ghost:active { background: rgba(255,255,255,0.04); border-color: var(--blue); color: var(--text); }
+
+
+/* ═══════════════════════════════
+   SHARED COMPONENTS
+═══════════════════════════════ */
+.screen-header {
+  padding: 56px 20px 16px;
+  display: flex; align-items: center; gap: 12px;
+  position: sticky; top: 0; z-index: 10;
+  background: linear-gradient(180deg, var(--bg) 80%, transparent);
+  backdrop-filter: blur(4px);
+}
+.back-btn {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--text);
+  transition: all 0.2s;
+}
+.back-btn:active { background: rgba(255,255,255,0.1); }
+.screen-title { font-size: 18px; font-weight: 700; color: var(--text); }
+
+/* Progress */
+.progress-bar-wrap {
+  padding: 0 24px 20px;
+}
+.progress-bar-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--accent));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 0 8px rgba(0,212,255,0.4);
+}
+
+/* Section heading */
+.sec-head {
+  padding: 0 24px 20px;
+}
+.sec-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--muted); letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 24px; font-weight: 800; color: var(--text);
+  margin-bottom: 4px; line-height: 1.2;
+}
+.sec-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.screen-footer { padding: 20px 24px 44px; margin-top: auto; }
+
+
+/* ═══════════════════════════════
+   SCREEN 2 — CAMERA
+═══════════════════════════════ */
+#s2 { background: var(--bg); }
+
+.camera-box {
+  margin: 0 24px;
+  aspect-ratio: 1;
+  background: var(--card);
+  border-radius: 28px;
+  border: 1.5px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.camera-box:active { transform: scale(0.98); border-color: var(--blue); }
+
+/* Corner brackets */
+.corner {
+  position: absolute; width: 28px; height: 28px;
+  border-color: var(--accent); border-style: solid;
+  transition: all 0.3s;
+}
+.corner-tl { top: 14px; right: 14px; border-width: 2px 0 0 2px; border-radius: 6px 0 0 0; }
+.corner-tr { top: 14px; left: 14px; border-width: 2px 2px 0 0; border-radius: 0 6px 0 0; }
+.corner-bl { bottom: 14px; right: 14px; border-width: 0 0 2px 2px; border-radius: 0 0 0 6px; }
+.corner-br { bottom: 14px; left: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 6px 0; }
+
+/* Scan line */
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: scanMove 3s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(0,212,255,0.5);
+}
+@keyframes scanMove {
+  0% { top: 20%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 80%; opacity: 0; }
+}
+
+/* Face outline */
+.face-outline {
+  width: 130px; height: 160px;
+  border: 1.5px solid rgba(0,212,255,0.25);
+  border-radius: 50% 50% 40% 40%;
+  position: absolute;
+  animation: faceBreath 4s ease-in-out infinite;
+}
+@keyframes faceBreath {
+  0%,100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.02); opacity: 0.7; }
+}
+
+.camera-icon-wrap {
+  position: relative; z-index: 1;
+  width: 70px; height: 70px;
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.camera-text { font-size: 14px; color: var(--muted); font-weight: 600; position: relative; z-index: 1; }
+
+.info-card {
+  margin: 14px 24px 0;
+  background: rgba(59,130,246,0.06);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 16px; padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.info-icon { font-size: 18px; margin-top: 1px; }
+.info-text { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.info-text strong { color: var(--text); font-weight: 600; }
+
+.privacy-note {
+  margin: 10px 24px 0;
+  background: rgba(16,185,129,0.04);
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: 16px; padding: 12px 16px;
+  display: flex; gap: 10px; align-items: center;
+}
+.privacy-note .info-icon { font-size: 16px; }
+.privacy-note .info-text { font-size: 12px; }
+
+
+/* ═══════════════════════════════
+   SCREEN 3 — DRUG TYPE
+═══════════════════════════════ */
+#s3 { background: var(--bg); }
+
+.drug-grid {
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.drug-card {
+  background: var(--card);
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  padding: 20px 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.drug-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+.drug-card:active { transform: scale(0.94); }
+
+.drug-card.selected {
+  transform: scale(0.97);
+}
+.drug-card.opioid.selected { border-color: #8b5cf6; background: rgba(139,92,246,0.08); box-shadow: 0 0 20px rgba(139,92,246,0.15); }
+.drug-card.stimulant.selected { border-color: #ef4444; background: rgba(239,68,68,0.08); box-shadow: 0 0 20px rgba(239,68,68,0.15); }
+.drug-card.meth.selected { border-color: #f59e0b; background: rgba(245,158,11,0.08); box-shadow: 0 0 20px rgba(245,158,11,0.15); }
+.drug-card.inhale.selected { border-color: #10b981; background: rgba(16,185,129,0.08); box-shadow: 0 0 20px rgba(16,185,129,0.15); }
+
+.drug-emoji-wrap {
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 12px;
+  border: 1px solid var(--border);
+}
+.drug-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.drug-effect { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* Drug severity bar */
+.drug-severity {
+  margin-top: 10px;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.drug-severity-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+.opioid .drug-severity-fill { background: #8b5cf6; width: 60%; }
+.stimulant .drug-severity-fill { background: #ef4444; width: 75%; }
+.meth .drug-severity-fill { background: #f59e0b; width: 95%; }
+.inhale .drug-severity-fill { background: #10b981; width: 50%; }
+
+.risk-note {
+  margin: 0 24px;
+  font-size: 12px; color: var(--muted);
+  text-align: center; line-height: 1.6;
+  padding: 12px 0;
+}
+
+
+/* ═══════════════════════════════
+   SCREEN 4 — RESULT
+═══════════════════════════════ */
+#s4 { background: var(--bg); }
+
+/* Time tabs */
+.time-tabs {
+  display: flex; gap: 8px;
+  padding: 0 24px 16px;
+}
+.time-tab {
+  flex: 1; padding: 10px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--muted); font-size: 13px; font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; transition: all 0.25s; text-align: center;
+  position: relative; overflow: hidden;
+}
+.time-tab.active {
+  border-color: var(--blue);
+  color: var(--text);
+  background: rgba(59,130,246,0.12);
+  box-shadow: 0 0 12px rgba(59,130,246,0.15);
+}
+.time-tab::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+
+/* Compare panel */
+.face-compare {
+  margin: 0 24px 16px;
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.compare-labels {
+  display: flex;
+  padding: 10px 20px;
+  background: rgba(0,0,0,0.2);
+}
+.compare-label {
+  flex: 1; text-align: center;
+  font-size: 11px; font-weight: 700;
+  color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase;
+}
+.compare-label.after { color: var(--accent); }
+
+.compare-faces {
+  display: flex;
+  position: relative;
+}
+
+.face-box {
+  flex: 1; height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 90px;
+  position: relative;
+  transition: all 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.face-box.before-box {
+  background: linear-gradient(180deg, #0d1929, #0a1320);
+}
+.face-box.after-box {
+  background: linear-gradient(180deg, #100a0a, #0d0808);
+}
+
+/* Divider */
+.compare-divider {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.06);
+  z-index: 5;
+}
+.compare-divider::after {
+  content: '↔';
+  position: absolute; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px; height: 28px;
+  background: #1e2d45;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--muted);
+}
+
+.face-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(transparent 50%, rgba(0,0,0,0.5));
+  pointer-events: none;
+}
+
+/* Overlay filters for after */
+.after-box { filter: contrast(1.15) saturate(0.6); }
+
+/* Age badge */
+.age-badge {
+  position: absolute; bottom: 10px; right: 10px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px; color: var(--red); font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+/* Effects */
+.effects-list {
+  margin: 0 24px;
+}
+.effect-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  animation: effectFadeIn 0.4s ease forwards;
+  opacity: 0;
+}
+@keyframes effectFadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.effect-item:nth-child(1) { animation-delay: 0.05s; }
+.effect-item:nth-child(2) { animation-delay: 0.12s; }
+.effect-item:nth-child(3) { animation-delay: 0.19s; }
+.effect-item:last-child { border-bottom: none; }
+
+.effect-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); margin-top: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(239,68,68,0.5);
+}
+.effect-text { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+.effect-text strong { color: var(--text); font-weight: 700; }
+
+/* Severity meter */
+.severity-panel {
+  margin: 16px 24px 0;
+  background: rgba(239,68,68,0.05);
+  border: 1px solid rgba(239,68,68,0.15);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.severity-title { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.severity-bars { display: flex; flex-direction: column; gap: 8px; }
+.sev-row { display: flex; align-items: center; gap: 10px; }
+.sev-label { font-size: 11px; color: var(--muted); width: 60px; flex-shrink: 0; }
+.sev-track { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.sev-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.sev-fill.red { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+.sev-fill.orange { background: linear-gradient(90deg, #b45309, #f59e0b); }
+.sev-fill.purple { background: linear-gradient(90deg, #6d28d9, #8b5cf6); }
+
+
+/* ═══════════════════════════════
+   SCREEN 5 — SUPPORT
+═══════════════════════════════ */
+#s5 { background: var(--bg); }
+
+.support-hero {
+  margin: 0 24px 20px;
+  background: linear-gradient(135deg, #0a1e36 0%, #0f1030 100%);
+  border-radius: 24px;
+  padding: 28px 24px;
+  border: 1px solid rgba(59,130,246,0.15);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.support-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 200px;
+  background: radial-gradient(ellipse, rgba(59,130,246,0.12), transparent 70%);
+}
+.support-emoji {
+  font-size: 44px; margin-bottom: 14px;
+  display: block;
+  animation: floatUp 3s ease-in-out infinite;
+}
+@keyframes floatUp {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.support-title {
+  font-size: 20px; font-weight: 800; color: var(--text);
+  margin-bottom: 8px; position: relative;
+}
+.support-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.8;
+  position: relative;
+}
+
+.support-actions {
+  padding: 0 24px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.action-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+  position: relative; overflow: hidden;
+}
+.action-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+.action-card:active { transform: scale(0.98); border-color: var(--blue); }
+
+.action-icon-wrap {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.action-info { flex: 1; }
+.action-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.action-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.action-arrow {
+  color: var(--muted); font-size: 18px;
+  transition: transform 0.2s;
+}
+.action-card:active .action-arrow { transform: translateX(-4px); }
+
+.emergency-banner {
+  margin: 16px 24px 0;
+  background: rgba(239,68,68,0.06);
+  border: 1.5px solid rgba(239,68,68,0.2);
+  border-radius: 18px; padding: 18px;
+  display: flex; gap: 14px; align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.emergency-banner:active { background: rgba(239,68,68,0.1); }
+.emergency-icon { font-size: 32px; animation: phonePulse 2s ease-in-out infinite; }
+@keyframes phonePulse {
+  0%,100%{transform:rotate(0)} 10%{transform:rotate(-10deg)} 20%{transform:rotate(10deg)} 30%{transform:rotate(0)}
+}
+.emergency-info { flex: 1; }
+.emergency-label { font-size: 11px; color: var(--red); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.emergency-num { font-size: 22px; font-weight: 900; color: var(--text); letter-spacing: 3px; }
+.emergency-badge {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 10px; color: var(--red); font-weight: 700;
+}
+
+/* Testimonial */
+.testimonial {
+  margin: 16px 24px 0;
+  background: rgba(139,92,246,0.05);
+  border: 1px solid rgba(139,92,246,0.15);
+  border-radius: 16px; padding: 16px;
+  position: relative;
+}
+.testimonial::before {
+  content: '"';
+  position: absolute; top: 10px; right: 16px;
+  font-size: 36px; color: rgba(139,92,246,0.3);
+  font-family: Georgia, serif; line-height: 1;
+}
+.testimonial-text {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.7; margin-bottom: 10px;
+  font-style: italic;
+}
+.testimonial-author {
+  font-size: 11px; color: var(--purple); font-weight: 700;
+}
+
+
+/* ═══════════════════════════════
+   SCREEN 6 — SUCCESS STORIES
+═══════════════════════════════ */
+#s6 { background: var(--bg); }
+
+.stories-tabs {
+  display: flex; gap: 8px;
+  padding: 0 24px 16px;
+}
+.story-tab {
+  flex: 1; padding: 8px 4px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--muted); font-size: 12px; font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; transition: all 0.25s; text-align: center;
+}
+.story-tab.active {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(16,185,129,0.08);
+}
+
+.story-card {
+  margin: 0 24px 14px;
+  background: var(--card);
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+.story-header {
+  padding: 18px 18px 0;
+  display: flex; gap: 14px; align-items: center;
+}
+.story-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+  position: relative;
+}
+.story-avatar::after {
+  content: '✓';
+  position: absolute; bottom: -2px; right: -2px;
+  width: 18px; height: 18px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: white;
+  border: 2px solid var(--bg);
+  font-weight: 700;
+}
+.story-meta {}
+.story-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.story-info { font-size: 11px; color: var(--muted); }
+
+.story-quote {
+  padding: 14px 18px;
+  font-size: 13px; color: #94a3b8;
+  line-height: 1.8; font-style: italic;
+  position: relative;
+}
+.story-quote::before {
+  content: '"';
+  font-size: 40px; color: rgba(16,185,129,0.2);
+  font-family: Georgia, serif;
+  position: absolute; top: 6px; right: 14px;
+  line-height: 1;
+}
+
+.story-timeline {
+  padding: 0 18px 16px;
+  display: flex; gap: 0;
+}
+.story-milestone {
+  flex: 1; text-align: center; position: relative;
+}
+.story-milestone::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 50%; right: -50%;
+  height: 2px;
+  background: var(--border);
+}
+.story-milestone:last-child::before { display: none; }
+.story-milestone.done::before { background: var(--green); }
+
+.milestone-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--border);
+  margin: 0 auto 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  position: relative; z-index: 1;
+  transition: all 0.3s;
+}
+.story-milestone.done .milestone-dot {
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(16,185,129,0.4);
+  color: white;
+}
+.milestone-label { font-size: 9px; color: var(--muted); }
+.story-milestone.done .milestone-label { color: var(--green); }
+
+.story-stats {
+  padding: 12px 18px 16px;
+  display: flex; gap: 8px;
+  border-top: 1px solid var(--border);
+}
+.story-stat {
+  flex: 1; text-align: center;
+  padding: 8px 4px;
+  background: rgba(16,185,129,0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(16,185,129,0.1);
+}
+.story-stat-num { font-size: 16px; font-weight: 800; color: var(--green); }
+.story-stat-label { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+
+/* ═══════════════════════════════
+   SCREEN 7 — BODY MAP
+═══════════════════════════════ */
+#s7 { background: var(--bg); }
+
+.body-map-wrap {
+  margin: 0 24px;
+  background: var(--card);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: relative;
+}
+
+.body-figure {
+  display: flex; justify-content: center;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.body-svg-wrap {
+  position: relative;
+  width: 160px;
+}
+
+/* Body silhouette using CSS */
+.body-silhouette {
+  width: 160px; height: 260px;
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Head */
+.body-head {
+  width: 52px; height: 56px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  margin: 0 auto 4px;
+  position: relative;
+}
+/* Neck */
+.body-neck {
+  width: 22px; height: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  margin: 0 auto;
+  border-radius: 4px;
+}
+/* Torso */
+.body-torso {
+  width: 80px; height: 100px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  margin: 0 auto;
+  border-radius: 8px 8px 4px 4px;
+  position: relative;
+}
+/* Pelvis */
+.body-pelvis {
+  width: 72px; height: 30px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  margin: 0 auto;
+  border-radius: 4px 4px 12px 12px;
+}
+/* Legs */
+.body-legs {
+  display: flex; gap: 6px;
+  justify-content: center;
+}
+.body-leg {
+  width: 30px; height: 54px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  border-radius: 4px 4px 8px 8px;
+}
+
+/* Organ hotspots */
+.organ-spot {
+  position: absolute;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s;
+}
+.organ-spot:active { transform: scale(1.2); }
+
+.organ-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  animation: organPulse 2.5s ease-in-out infinite;
+  border: 2px solid transparent;
+  position: relative;
+}
+.organ-dot::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+  animation: organPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes organPulse {
+  0%,100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.organ-dot.red { background: rgba(239,68,68,0.2); border-color: #ef4444; color: #ef4444; }
+.organ-dot.orange { background: rgba(245,158,11,0.2); border-color: #f59e0b; color: #f59e0b; }
+.organ-dot.purple { background: rgba(139,92,246,0.2); border-color: #8b5cf6; color: #8b5cf6; }
+.organ-dot.blue { background: rgba(59,130,246,0.2); border-color: #3b82f6; color: #3b82f6; }
+
+/* Organ info panel */
+.organ-info-panel {
+  margin-top: 4px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-height: 70px;
+  transition: all 0.3s;
+}
+.organ-info-title {
+  font-size: 14px; font-weight: 700; color: var(--text);
+  margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+}
+.organ-info-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.organ-legend {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin: 12px 24px 0;
+}
+.legend-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex; gap: 8px; align-items: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.legend-item:active { transform: scale(0.97); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-text { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+
+/* ═══════════════════════════════
+   SCREEN 8 — SHARE RESULT
+═══════════════════════════════ */
+#s8 { background: var(--bg); }
+
+.share-card {
+  margin: 0 24px 16px;
+  background: linear-gradient(135deg, #0a1a32, #0f0a20);
+  border-radius: 24px;
+  border: 1px solid rgba(59,130,246,0.2);
+  padding: 24px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.share-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 200px 100px at 50% 0%, rgba(59,130,246,0.08), transparent);
+}
+
+.share-preview-faces {
+  display: flex; gap: 12px; justify-content: center;
+  margin-bottom: 16px; position: relative; z-index: 1;
+}
+.share-face-box {
+  width: 100px; height: 120px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px;
+  position: relative;
+}
+.share-face-box.sb { background: linear-gradient(180deg, #0d1929, #0a1320); border: 1px solid rgba(255,255,255,0.06); }
+.share-face-box.sa { background: linear-gradient(180deg, #1a0808, #0d0404); border: 1px solid rgba(239,68,68,0.15); filter: saturate(0.5) contrast(1.1); }
+
+.share-arrow {
+  font-size: 24px; color: var(--muted);
+  display: flex; align-items: center;
+}
+
+.share-title {
+  font-size: 18px; font-weight: 800; color: var(--text);
+  margin-bottom: 4px; position: relative; z-index: 1;
+}
+.share-sub { font-size: 12px; color: var(--muted); position: relative; z-index: 1; }
+
+.share-message-wrap {
+  margin: 0 24px 16px;
+}
+.share-message-label {
+  font-size: 12px; color: var(--muted); font-weight: 600;
+  margin-bottom: 8px; display: block;
+}
+.share-message-box {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--text); font-size: 13px;
+  font-family: 'Tajawal', sans-serif;
+  resize: none; outline: none;
+  line-height: 1.6;
+}
+.share-message-box:focus { border-color: var(--blue); }
+
+.share-channels {
+  padding: 0 24px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.share-btn {
+  padding: 13px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text); font-size: 13px; font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 8px;
+  transition: all 0.2s;
+}
+.share-btn:active { transform: scale(0.97); }
+.share-btn.wa { border-color: rgba(37,211,102,0.3); background: rgba(37,211,102,0.06); }
+.share-btn.tw { border-color: rgba(29,155,240,0.3); background: rgba(29,155,240,0.06); }
+.share-btn.cp { border-color: rgba(255,255,255,0.1); }
+.share-btn.ig { border-color: rgba(225,48,108,0.3); background: rgba(225,48,108,0.06); }
+
+.share-copied {
+  display: none;
+  margin: 10px 24px 0;
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 12px; padding: 10px;
+  font-size: 12px; color: var(--green);
+  text-align: center; font-weight: 600;
+}
+.share-copied.show { display: block; }
+
+
+/* ═══════════════════════════════
+   SCREEN 9 — ADDICTION QUIZ
+═══════════════════════════════ */
+#s9 { background: var(--bg); }
+
+.quiz-progress-wrap {
+  padding: 0 24px 16px;
+}
+.quiz-progress-text {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--muted); font-weight: 600;
+  margin-bottom: 6px;
+}
+.quiz-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.quiz-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 0 8px rgba(139,92,246,0.4);
+}
+
+.quiz-question-wrap {
+  padding: 0 24px;
+  animation: qFade 0.35s ease forwards;
+}
+@keyframes qFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.quiz-q-num { font-size: 11px; color: var(--purple); font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; }
+.quiz-q-text { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.4; margin-bottom: 20px; }
+
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  color: var(--text); font-size: 14px; font-weight: 600;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; text-align: right;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px;
+}
+.quiz-option:active { transform: scale(0.98); }
+.quiz-option.selected { border-color: var(--purple); background: rgba(139,92,246,0.1); }
+.quiz-option-num {
+  width: 26px; height: 26px; flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--muted);
+}
+.quiz-option.selected .quiz-option-num {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+
+/* Quiz result */
+.quiz-result {
+  padding: 0 24px;
+  display: none;
+  animation: qFade 0.4s ease forwards;
+}
+.quiz-result.show { display: block; }
+
+.result-ring-wrap {
+  display: flex; justify-content: center;
+  margin-bottom: 20px;
+}
+.result-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  font-size: 32px;
+  position: relative;
+}
+.result-ring::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+.result-ring.low { background: rgba(16,185,129,0.1); border: 3px solid var(--green); }
+.result-ring.mid { background: rgba(245,158,11,0.1); border: 3px solid var(--gold); }
+.result-ring.high { background: rgba(239,68,68,0.1); border: 3px solid var(--red); }
+
+.result-level { font-size: 11px; font-weight: 700; margin-top: 4px; }
+.result-ring.low .result-level { color: var(--green); }
+.result-ring.mid .result-level { color: var(--gold); }
+.result-ring.high .result-level { color: var(--red); }
+
+.result-title { font-size: 20px; font-weight: 800; color: var(--text); text-align: center; margin-bottom: 8px; }
+.result-desc { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.8; margin-bottom: 20px; }
+
+.result-factors { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.result-factor {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 14px;
+}
+.factor-icon { font-size: 18px; }
+.factor-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.factor-text strong { color: var(--text); }
+
+
+/* ═══════════════════════════════
+   LOADING OVERLAY
+═══════════════════════════════ */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(6,9,18,0.92);
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+}
+.loading-overlay.active { display: flex; }
+
+.ai-spinner {
+  width: 60px; height: 60px;
+  position: relative;
+}
+.ai-spinner::before, .ai-spinner::after {
+  content: '';
+  position: absolute; border-radius: 50%;
+  border: 2px solid transparent;
+}
+.ai-spinner::before {
+  inset: 0;
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+.ai-spinner::after {
+  inset: 8px;
+  border-top-color: var(--blue);
+  animation: spin 0.75s linear infinite reverse;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text { font-size: 14px; color: var(--muted); font-weight: 500; }
+.loading-sub { font-size: 12px; color: rgba(100,116,139,0.5); }
+
+/* Progress bar for loading */
+.loading-progress {
+  width: 180px; height: 2px;
+  background: var(--border); border-radius: 1px; overflow: hidden;
+}
+.loading-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--accent));
+  width: 0%;
+  transition: width 0.1s;
+  box-shadow: 0 0 6px rgba(0,212,255,0.4);
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loading">
+    <div class="ai-spinner"></div>
+    <div class="loading-text">يُحلّل الذكاء الاصطناعي...</div>
+    <div class="loading-progress"><div class="loading-progress-fill" id="loading-fill"></div></div>
+    <div class="loading-sub" id="loading-step">جارٍ معالجة الملامح</div>
+  </div>
+
+  <!-- ═══ SCREEN 1 — SPLASH ═══ -->
+  <div class="screen active" id="s1">
+
+    <div class="logo-wrap">
+      <div class="logo-ring1"></div>
+      <div class="logo-ring2"></div>
+      <div class="logo-ring3"></div>
+      <div class="logo-inner">🪞</div>
+    </div>
+
+    <span class="app-badge">توعية · ذكاء اصطناعي</span>
+    <div class="app-name">مرايا</div>
+    <div class="app-sub">محاكاة بيولوجية لأضرار المخدرات</div>
+
+    <div class="splash-stats">
+      <div class="stat-box">
+        <div class="stat-num">٩٨٪</div>
+        <div class="stat-label">دقة المحاكاة</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">٥</div>
+        <div class="stat-label">سنوات نمذجة</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">٤</div>
+        <div class="stat-label">أنواع المواد</div>
+      </div>
+    </div>
+
+    <p class="splash-desc">
+      شوف وجهك بعد سنوات من التعاطي.<br>
+      لأن الصورة تقول ما لا تستطيع الكلمات قوله.
+    </p>
+
+    <button class="btn-primary" onclick="goTo('s2')">ابدأ التجربة ←</button>
+    <button class="btn-ghost" onclick="goTo('s5')">طلب مساعدة مباشرة</button>
+
+  </div>
+
+  <!-- ═══ SCREEN 2 — CAMERA ═══ -->
+  <div class="screen" id="s2">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s1')">←</button>
+      <div class="screen-title">التقط صورتك</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track"><div class="progress-bar-fill" style="width:33%"></div></div>
+    </div>
+    <div class="sec-head">
+      <div class="sec-label">الخطوة ١ من ٣</div>
+      <div class="sec-title">صورة الوجه</div>
+      <div class="sec-desc">سنحلل ملامحك لإظهار الأثر البيولوجي الحقيقي</div>
+    </div>
+
+    <div class="camera-box" onclick="startAI()">
+      <div class="face-outline"></div>
+      <div class="scan-line"></div>
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="camera-icon-wrap">📸</div>
+      <div class="camera-text">اضغط لالتقاط الصورة</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">💡</div>
+      <div class="info-text">
+        <strong>نصيحة:</strong> تأكد من الإضاءة الجيدة ووضوح الوجه في المنتصف للحصول على أدق نتيجة.
+      </div>
+    </div>
+
+    <div class="privacy-note">
+      <div class="info-icon">🔒</div>
+      <div class="info-text">
+        <strong>خصوصيتك محفوظة:</strong> صورتك تُعالج محلياً فقط ولا تُرسل أو تُحفظ.
+      </div>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="startAI()">التقاط الصورة والمتابعة ←</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 3 — DRUG TYPE ═══ -->
+  <div class="screen" id="s3">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s2')">←</button>
+      <div class="screen-title">نوع المادة</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track"><div class="progress-bar-fill" style="width:66%"></div></div>
+    </div>
+    <div class="sec-head">
+      <div class="sec-label">الخطوة ٢ من ٣</div>
+      <div class="sec-title">اختر نوع المادة</div>
+      <div class="sec-desc">سيُطبّق النظام التغيرات البيولوجية الخاصة بكل نوع</div>
+    </div>
+
+    <div class="drug-grid">
+      <div class="drug-card opioid" onclick="selectDrug(this)">
+        <div class="drug-emoji-wrap">💊</div>
+        <div class="drug-name">الأفيونيات</div>
+        <div class="drug-effect">شحوب، تدلّي الملامح، فقدان النضارة</div>
+        <div class="drug-severity"><div class="drug-severity-fill"></div></div>
+      </div>
+      <div class="drug-card stimulant" onclick="selectDrug(this)">
+        <div class="drug-emoji-wrap">⚡</div>
+        <div class="drug-name">المنبهات القوية</div>
+        <div class="drug-effect">نحول حاد، بروز العظام، هالات داكنة</div>
+        <div class="drug-severity"><div class="drug-severity-fill"></div></div>
+      </div>
+      <div class="drug-card meth" onclick="selectDrug(this)">
+        <div class="drug-emoji-wrap">💀</div>
+        <div class="drug-name">الميثامفيتامين</div>
+        <div class="drug-effect">شيخوخة مبكرة، تقرحات، تدهور الأسنان</div>
+        <div class="drug-severity"><div class="drug-severity-fill"></div></div>
+      </div>
+      <div class="drug-card inhale" onclick="selectDrug(this)">
+        <div class="drug-emoji-wrap">🌫️</div>
+        <div class="drug-name">المستنشقات</div>
+        <div class="drug-effect">تغير لون الجلد، تهيج حول الأنف</div>
+        <div class="drug-severity"><div class="drug-severity-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="risk-note">⚠️ هذه المحاكاة مبنية على بيانات طبية حقيقية من المجلة الدولية للإدمان</div>
+  </div>
+
+  <!-- ═══ SCREEN 4 — RESULT ═══ -->
+  <div class="screen" id="s4">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s3')">←</button>
+      <div class="screen-title">نتيجة المحاكاة</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track"><div class="progress-bar-fill" style="width:100%"></div></div>
+    </div>
+    <div class="sec-head" style="padding-bottom:12px;">
+      <div class="sec-label">الخطوة ٣ من ٣</div>
+      <div class="sec-title">وجهك عبر الزمن</div>
+    </div>
+
+    <div style="padding: 0 24px 14px;">
+      <div class="time-tabs">
+        <div class="time-tab active" onclick="setTime(this, 0)">٣ أشهر</div>
+        <div class="time-tab" onclick="setTime(this, 1)">سنة</div>
+        <div class="time-tab" onclick="setTime(this, 2)">٥ سنوات</div>
+      </div>
+    </div>
+
+    <div class="face-compare">
+      <div class="compare-labels">
+        <div class="compare-label">قبل</div>
+        <div class="compare-label after">بعد</div>
+      </div>
+      <div class="compare-faces">
+        <div class="face-box before-box">
+          😊
+          <div class="face-overlay"></div>
+        </div>
+        <div class="compare-divider"></div>
+        <div class="face-box after-box" id="after-face">
+          😟
+          <div class="face-overlay"></div>
+          <div class="age-badge" id="age-badge">+٥ سنوات</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Severity panel -->
+    <div class="severity-panel">
+      <div class="severity-title">مستوى الأضرار البيولوجية</div>
+      <div class="severity-bars" id="severity-bars">
+        <div class="sev-row">
+          <div class="sev-label">البشرة</div>
+          <div class="sev-track"><div class="sev-fill red" id="sev-skin" style="width:30%"></div></div>
+        </div>
+        <div class="sev-row">
+          <div class="sev-label">الجهاز العصبي</div>
+          <div class="sev-track"><div class="sev-fill orange" id="sev-nerve" style="width:25%"></div></div>
+        </div>
+        <div class="sev-row">
+          <div class="sev-label">الأعضاء</div>
+          <div class="sev-track"><div class="sev-fill purple" id="sev-organ" style="width:20%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="effects-list" id="effects-list">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="goTo('s5')" style="background:linear-gradient(135deg,#10b981,#059669);">🤝 طلب المساعدة الآن</button>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-ghost" style="flex:1;" onclick="goTo('s8')">📤 شارك النتيجة</button>
+        <button class="btn-ghost" style="flex:1;" onclick="goTo('s7')">🫀 خريطة الجسم</button>
+      </div>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="goTo('s1')">↺ إعادة التجربة</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 5 — SUPPORT ═══ -->
+  <div class="screen" id="s5">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s1')">←</button>
+      <div class="screen-title">الدعم والمساعدة</div>
+    </div>
+
+    <div class="support-hero">
+      <span class="support-emoji">🤝</span>
+      <div class="support-title">أنت لست وحدك</div>
+      <div class="support-desc">
+        الخطوة الأولى نحو التغيير هي طلب المساعدة.<br>
+        كل ما يلي متاح بسرية تامة وبدون أي حكم.
+      </div>
+    </div>
+
+    <div class="support-actions">
+      <div class="action-card">
+        <div class="action-icon-wrap" style="background:rgba(59,130,246,0.12);">🔒</div>
+        <div class="action-info">
+          <div class="action-title">طلب مساعدة بسرية تامة</div>
+          <div class="action-sub">تواصل مع متخصص الآن — هويتك محفوظة تماماً</div>
+        </div>
+        <div class="action-arrow">←</div>
+      </div>
+      <div class="action-card">
+        <div class="action-icon-wrap" style="background:rgba(16,185,129,0.12);">🏥</div>
+        <div class="action-info">
+          <div class="action-title">أقرب مركز علاج</div>
+          <div class="action-sub">ابحث عن مراكز التأهيل القريبة منك</div>
+        </div>
+        <div class="action-arrow">←</div>
+      </div>
+      <div class="action-card">
+        <div class="action-icon-wrap" style="background:rgba(139,92,246,0.12);">💬</div>
+        <div class="action-info">
+          <div class="action-title">دردشة مع مستشار</div>
+          <div class="action-sub">محادثة نصية آمنة مع متخصص معتمد</div>
+        </div>
+        <div class="action-arrow">←</div>
+      </div>
+    </div>
+
+    <div class="emergency-banner">
+      <div class="emergency-icon">📞</div>
+      <div class="emergency-info">
+        <div class="emergency-label">خط الطوارئ — متاح ٢٤/٧</div>
+        <div class="emergency-num">920 033 955</div>
+      </div>
+      <div class="emergency-badge">مجاني</div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-text">
+        "قررت أطلب المساعدة بعد ما شفت الصورة... كانت الخطوة الأصعب والأهم في حياتي."
+      </div>
+      <div class="testimonial-author">— أحمد، ٢٧ سنة، مستعيد من الإدمان</div>
+    </div>
+
+    <div style="padding:12px 24px 0;">
+      <button class="btn-ghost" onclick="goTo('s6')" style="border-color:rgba(16,185,129,0.3);color:var(--green);">🌟 قصص نجاح وتعافي</button>
+    </div>
+    <div style="padding:8px 24px 0;">
+      <button class="btn-ghost" onclick="goTo('s9')" style="border-color:rgba(139,92,246,0.3);color:var(--purple);">📋 اختبر نفسك — مقياس الإدمان</button>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="goTo('s2')">جرّب التطبيق أولاً</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 6 — SUCCESS STORIES ═══ -->
+  <div class="screen" id="s6">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s5')">←</button>
+      <div class="screen-title">قصص التعافي</div>
+    </div>
+    <div class="sec-head" style="padding-bottom:12px;">
+      <div class="sec-label">أمل حقيقي</div>
+      <div class="sec-title">تعافوا وعادوا للحياة</div>
+      <div class="sec-desc">قصص حقيقية لأشخاص اختاروا التغيير</div>
+    </div>
+
+    <div class="stories-tabs">
+      <div class="story-tab active" onclick="switchStory(this,0)">أحمد</div>
+      <div class="story-tab" onclick="switchStory(this,1)">سارة</div>
+      <div class="story-tab" onclick="switchStory(this,2)">محمد</div>
+    </div>
+
+    <div id="story-card-wrap">
+      <!-- injected by JS -->
+    </div>
+
+    <div style="padding:0 24px 8px;">
+      <div style="font-size:12px;color:var(--muted);text-align:center;line-height:1.7;">
+        💬 هذه القصص مُعدّلة لحماية الخصوصية وتمثّل تجارب حقيقية من مراكز التأهيل
+      </div>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="goTo('s5')" style="background:linear-gradient(135deg,#10b981,#059669);">🤝 أنا جاهز للمساعدة</button>
+      <button class="btn-ghost" style="margin-top:10px;" onclick="goTo('s4')">← العودة للنتيجة</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 7 — BODY MAP ═══ -->
+  <div class="screen" id="s7">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s4')">←</button>
+      <div class="screen-title">تأثير على الجسم</div>
+    </div>
+    <div class="sec-head" style="padding-bottom:8px;">
+      <div class="sec-label">خريطة الأضرار</div>
+      <div class="sec-title">الجسم كاملاً</div>
+      <div class="sec-desc">اضغط على أي عضو لرؤية تأثير المادة عليه</div>
+    </div>
+
+    <div class="body-map-wrap">
+      <div class="body-figure">
+        <div class="body-silhouette" id="body-silhouette">
+          <!-- Head -->
+          <div class="body-head"></div>
+          <!-- Neck -->
+          <div class="body-neck"></div>
+          <!-- Torso -->
+          <div class="body-torso" id="torso-wrap">
+            <!-- Brain spot - above head -->
+          </div>
+          <!-- Pelvis -->
+          <div class="body-pelvis"></div>
+          <!-- Legs -->
+          <div class="body-legs">
+            <div class="body-leg"></div>
+            <div class="body-leg"></div>
+          </div>
+        </div>
+
+        <!-- Floating organ spots -->
+        <div class="organ-spot" style="position:absolute;top:4px;left:50%;transform:translateX(-50%);" onclick="showOrgan('brain')">
+          <div class="organ-dot purple">🧠</div>
+        </div>
+        <div class="organ-spot" style="position:absolute;top:88px;left:50%;transform:translateX(-70%);" onclick="showOrgan('heart')">
+          <div class="organ-dot red">❤️</div>
+        </div>
+        <div class="organ-spot" style="position:absolute;top:110px;left:50%;transform:translateX(10%);" onclick="showOrgan('liver')">
+          <div class="organ-dot orange">🫀</div>
+        </div>
+        <div class="organ-spot" style="position:absolute;top:68px;left:50%;transform:translateX(-50%);" onclick="showOrgan('lungs')">
+          <div class="organ-dot blue">🫁</div>
+        </div>
+        <div class="organ-spot" style="position:absolute;top:140px;left:50%;transform:translateX(-50%);" onclick="showOrgan('kidneys')">
+          <div class="organ-dot orange">🫘</div>
+        </div>
+      </div>
+
+      <div class="organ-info-panel" id="organ-panel">
+        <div class="organ-info-title" id="organ-title">👆 اضغط على أي عضو</div>
+        <div class="organ-info-desc" id="organ-desc">ستظهر هنا تفاصيل التأثيرات البيولوجية لكل عضو في الجسم</div>
+      </div>
+    </div>
+
+    <div class="organ-legend">
+      <div class="legend-item" onclick="showOrgan('brain')">
+        <div class="legend-dot" style="background:var(--purple);"></div>
+        <div class="legend-text">المخ والجهاز العصبي</div>
+      </div>
+      <div class="legend-item" onclick="showOrgan('heart')">
+        <div class="legend-dot" style="background:var(--red);"></div>
+        <div class="legend-text">القلب والدورة الدموية</div>
+      </div>
+      <div class="legend-item" onclick="showOrgan('liver')">
+        <div class="legend-dot" style="background:var(--gold);"></div>
+        <div class="legend-text">الكبد والجهاز الهضمي</div>
+      </div>
+      <div class="legend-item" onclick="showOrgan('lungs')">
+        <div class="legend-dot" style="background:var(--blue);"></div>
+        <div class="legend-text">الرئتان والتنفس</div>
+      </div>
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-primary" onclick="goTo('s5')" style="background:linear-gradient(135deg,#10b981,#059669);">🤝 طلب المساعدة</button>
+      <button class="btn-ghost" style="margin-top:10px;" onclick="goTo('s4')">← العودة للنتيجة</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 8 — SHARE ═══ -->
+  <div class="screen" id="s8">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s4')">←</button>
+      <div class="screen-title">شارك النتيجة</div>
+    </div>
+    <div class="sec-head" style="padding-bottom:12px;">
+      <div class="sec-label">وعّي من تحب</div>
+      <div class="sec-title">شارك لتنقذ حياة</div>
+      <div class="sec-desc">المشاركة قد تكون سبب توقف شخص عن التعاطي</div>
+    </div>
+
+    <div class="share-card">
+      <div class="share-preview-faces">
+        <div class="share-face-box sb">😊</div>
+        <div class="share-arrow">←</div>
+        <div class="share-face-box sa">💀</div>
+      </div>
+      <div class="share-title">مرايا — شاهد المستقبل</div>
+      <div class="share-sub">محاكاة بيولوجية حقيقية لأضرار المخدرات</div>
+    </div>
+
+    <div class="share-message-wrap">
+      <span class="share-message-label">رسالتك الشخصية (اختياري)</span>
+      <textarea class="share-message-box" rows="3" id="share-msg" placeholder="مثلاً: شاهد هذا التطبيق، يستحق التجربة..."></textarea>
+    </div>
+
+    <div class="share-channels">
+      <button class="share-btn wa" onclick="shareVia('wa')">
+        <span>💬</span> واتساب
+      </button>
+      <button class="share-btn tw" onclick="shareVia('tw')">
+        <span>🐦</span> تويتر / X
+      </button>
+      <button class="share-btn cp" onclick="shareVia('copy')">
+        <span>🔗</span> نسخ الرابط
+      </button>
+      <button class="share-btn ig" onclick="shareVia('ig')">
+        <span>📸</span> انستغرام
+      </button>
+    </div>
+
+    <div class="share-copied" id="share-copied">✅ تم نسخ الرابط!</div>
+
+    <div style="padding:12px 24px 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.6;">
+      🔒 لا تُشارك أي بيانات شخصية. الرابط فقط.
+    </div>
+
+    <div class="screen-footer">
+      <button class="btn-ghost" onclick="goTo('s4')">← العودة للنتيجة</button>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 9 — QUIZ ═══ -->
+  <div class="screen" id="s9">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('s5')">←</button>
+      <div class="screen-title">مقياس الإدمان</div>
+    </div>
+    <div class="sec-head" style="padding-bottom:8px;">
+      <div class="sec-label">اعرف نفسك</div>
+      <div class="sec-title">٤ أسئلة سريعة</div>
+      <div class="sec-desc">مبني على مقياس CAGE الطبي المعتمد دولياً</div>
+    </div>
+
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-text">
+        <span id="q-step-label">السؤال ١ من ٤</span>
+        <span id="q-pct">٠٪</span>
+      </div>
+      <div class="quiz-track"><div class="quiz-fill" id="quiz-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="quiz-question-wrap" id="quiz-q-wrap">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="screen-footer" id="quiz-footer">
+      <button class="btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="opacity:0.4;pointer-events:none;">
+        التالي ←
+      </button>
+    </div>
+  </div>
+
+</div><!-- end phone -->
+
+<script>
+/* ─── Timeline Data ─── */
+const timelineData = [
+  {
+    face: '😟',
+    ageBadge: '+٢ سنة',
+    severity: { skin: 30, nerve: 25, organ: 20 },
+    effects: [
+      { label: 'الشحوب', text: 'بداية فقدان نضارة البشرة وظهور شحوب ملحوظ في الوجه.' },
+      { label: 'العيون', text: 'هالات خفيفة تبدأ بالظهور تحت العينين مع تضيّق الحدقة.' },
+      { label: 'الجلد', text: 'فقدان الحيوية والترطيب الطبيعي مع جفاف متزايد.' },
+    ]
+  },
+  {
+    face: '😰',
+    ageBadge: '+٧ سنوات',
+    severity: { skin: 60, nerve: 55, organ: 50 },
+    effects: [
+      { label: 'النحول', text: 'نحول واضح في الوجه وبروز ملحوظ في عظام الخدين والفك.' },
+      { label: 'الجلد', text: 'تغيرات واضحة في لون البشرة، ظهور تقرحات وتهيج مستمر.' },
+      { label: 'العيون', text: 'هالات داكنة وعميقة مع انكماش واضح في منطقة حول العين.' },
+    ]
+  },
+  {
+    face: '💀',
+    ageBadge: '+١٥ سنة',
+    severity: { skin: 90, nerve: 85, organ: 80 },
+    effects: [
+      { label: 'الشيخوخة المبكرة', text: 'تجاعيد عميقة وتلف بيولوجي واضح في نسيج الجلد.' },
+      { label: 'الأسنان', text: 'تدهور حاد وتآكل شديد في مينا الأسنان مع تساقطها.' },
+      { label: 'البنية الكلية', text: 'أضرار هيكلية عميقة في الأنسجة لا يمكن عكسها بالكامل.' },
+    ]
+  }
+];
+
+let currentTime = 0;
+
+/* ─── Navigation ─── */
+function goTo(id) {
+  const screens = document.querySelectorAll('.screen');
+  screens.forEach(s => s.classList.remove('active', 'reverse'));
+  const next = document.getElementById(id);
+  next.classList.add('active');
+  next.scrollTop = 0;
+}
+
+/* ─── AI loading simulation ─── */
+function startAI() {
+  const overlay = document.getElementById('loading');
+  const fill = document.getElementById('loading-fill');
+  const step = document.getElementById('loading-step');
+  const steps = [
+    'جارٍ رصد ملامح الوجه',
+    'تطبيق نموذج الشيخوخة',
+    'محاكاة التغيرات البيولوجية',
+    'توليد النتائج',
+  ];
+
+  overlay.classList.add('active');
+  let progress = 0;
+  let stepIdx = 0;
+
+  const interval = setInterval(() => {
+    progress += Math.random() * 12 + 3;
+    if (progress > 100) progress = 100;
+    fill.style.width = progress + '%';
+
+    const newIdx = Math.floor((progress / 100) * steps.length);
+    if (newIdx !== stepIdx && newIdx < steps.length) {
+      stepIdx = newIdx;
+      step.textContent = steps[stepIdx];
+    }
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        overlay.classList.remove('active');
+        fill.style.width = '0%';
+        progress = 0;
+        goTo('s3');
+      }, 400);
+    }
+  }, 80);
+}
+
+/* ─── Drug select ─── */
+function selectDrug(el) {
+  document.querySelectorAll('.drug-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  setTimeout(() => goTo('s4'), 350);
+}
+
+/* ─── Time tabs ─── */
+function setTime(el, idx) {
+  document.querySelectorAll('.time-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentTime = idx;
+
+  const data = timelineData[idx];
+
+  // Update face
+  const afterFace = document.getElementById('after-face');
+  afterFace.style.opacity = '0';
+  afterFace.style.transform = 'scale(0.9)';
+  setTimeout(() => {
+    afterFace.innerHTML = `${data.face}<div class="face-overlay"></div><div class="age-badge" id="age-badge">${data.ageBadge}</div>`;
+    afterFace.style.transition = 'all 0.4s cubic-bezier(0.22,1,0.36,1)';
+    afterFace.style.opacity = '1';
+    afterFace.style.transform = 'scale(1)';
+  }, 150);
+
+  // Update severity bars
+  setTimeout(() => {
+    document.getElementById('sev-skin').style.width = data.severity.skin + '%';
+    document.getElementById('sev-nerve').style.width = data.severity.nerve + '%';
+    document.getElementById('sev-organ').style.width = data.severity.organ + '%';
+  }, 100);
+
+  // Update effects
+  const list = document.getElementById('effects-list');
+  list.innerHTML = data.effects.map((e, i) => `
+    <div class="effect-item" style="animation-delay:${i * 0.08}s">
+      <div class="effect-dot"></div>
+      <div class="effect-text"><strong>${e.label}:</strong> ${e.text}</div>
+    </div>
+  `).join('');
+}
+
+/* ─── Init ─── */
+setTime(document.querySelector('.time-tab.active'), 0);
+
+/* ═══════════════════════════════
+   SCREEN 6 — SUCCESS STORIES
+═══════════════════════════════ */
+const storiesData = [
+  {
+    name: 'أحمد، ٢٨ سنة',
+    info: 'تعافى من إدمان الهيروين · ١٨ شهراً نظيفاً',
+    avatar: '👨',
+    quote: 'شفت صورتي في المرايا وما عرفت نفسي. قررت يومها أن هذا آخر يوم. أصعب قرار في حياتي، وأفضله.',
+    milestones: ['طلب المساعدة', 'أسبوع نظيف', 'شهر', '٦ أشهر', 'سنة+'],
+    stats: [{ num: '١٨', label: 'شهراً نظيفاً' }, { num: '٩٢٪', label: 'تحسن الصحة' }, { num: '٣', label: 'أشخاص ساعدهم' }]
+  },
+  {
+    name: 'سارة، ٢٤ سنة',
+    info: 'تعافت من إدمان الحبوب · سنتان صحيحة',
+    avatar: '👩',
+    quote: 'كنت أعتقد أنني بخير. التطبيق أراني المستقبل اللي كنت سائرة نحوه. الآن أعمل كمستشارة لمساعدة غيري.',
+    milestones: ['طلب المساعدة', 'أسبوع نظيف', 'شهر', '٦ أشهر', 'سنتان'],
+    stats: [{ num: '٢٤', label: 'شهراً صحيحة' }, { num: '+٨', label: 'كيلو مكتسبة' }, { num: '١', label: 'جامعة أكملتها' }]
+  },
+  {
+    name: 'محمد، ٣٥ سنة',
+    info: 'تعافى من إدمان الكوكايين · ٣ سنوات نظيفاً',
+    avatar: '🧔',
+    quote: 'خسرت عملي وعائلتي. لكن ما خسرت إرادتي. المشوار كان طويلاً، لكن كل يوم يستحق. عائلتي رجعت.',
+    milestones: ['طلب المساعدة', 'أسبوع نظيف', 'شهر', 'سنة', '٣ سنوات'],
+    stats: [{ num: '٣٦', label: 'شهراً نظيفاً' }, { num: '٢', label: 'طفل يفخران به' }, { num: '١', label: 'عمل جديد' }]
+  }
+];
+
+let currentStory = 0;
+
+function renderStory(idx) {
+  const s = storiesData[idx];
+  const wrap = document.getElementById('story-card-wrap');
+  wrap.innerHTML = `
+    <div class="story-card" style="animation: screenIn 0.35s cubic-bezier(0.22,1,0.36,1);">
+      <div class="story-header">
+        <div class="story-avatar">${s.avatar}</div>
+        <div class="story-meta">
+          <div class="story-name">${s.name}</div>
+          <div class="story-info">${s.info}</div>
+        </div>
+      </div>
+      <div class="story-quote">${s.quote}</div>
+      <div class="story-timeline">
+        ${s.milestones.map((m, i) => `
+          <div class="story-milestone done">
+            <div class="milestone-dot">✓</div>
+            <div class="milestone-label">${m}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="story-stats">
+        ${s.stats.map(st => `
+          <div class="story-stat">
+            <div class="story-stat-num">${st.num}</div>
+            <div class="story-stat-label">${st.label}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function switchStory(el, idx) {
+  document.querySelectorAll('.story-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentStory = idx;
+  renderStory(idx);
+}
+
+renderStory(0);
+
+
+/* ═══════════════════════════════
+   SCREEN 7 — BODY MAP
+═══════════════════════════════ */
+const organData = {
+  brain: {
+    icon: '🧠', color: 'var(--purple)',
+    title: 'المخ والجهاز العصبي',
+    desc: 'تُحدث المخدرات تغييرات دائمة في الدوبامين والسيروتونين، مما يسبب الاكتئاب الحاد، اضطرابات الذاكرة، وفقدان القدرة على اتخاذ القرار بعد سنوات من التوقف.'
+  },
+  heart: {
+    icon: '❤️', color: 'var(--red)',
+    title: 'القلب والأوعية الدموية',
+    desc: 'ارتفاع حاد في ضغط الدم وضربات القلب. المنبهات تتسبب في تضيّق الشرايين وخطر النوبة القلبية، حتى في المدمنين الشباب دون السابعة والعشرين.'
+  },
+  liver: {
+    icon: '🫀', color: 'var(--gold)',
+    title: 'الكبد والجهاز الهضمي',
+    desc: 'الكبد يتحمل عبء معالجة السموم باستمرار مما يؤدي لتليّف الكبد والتهابه الحاد. مع المواد الأفيونية يظهر خطر الفشل الكبدي في ٣-٥ سنوات.'
+  },
+  lungs: {
+    icon: '🫁', color: 'var(--blue)',
+    title: 'الرئتان والجهاز التنفسي',
+    desc: 'المواد المستنشقة تدمر الأنسجة الرئوية بشكل لا رجعة فيه. المخدرات المدخّنة تسبب التهابات مزمنة وتزيد خطر سرطان الرئة بنسبة ٤٠٠٪.'
+  },
+  kidneys: {
+    icon: '🫘', color: 'var(--gold)',
+    title: 'الكليتان',
+    desc: 'الكليتان تعانيان من التلف المتراكم بسبب تصفية المواد السامة باستمرار. الفشل الكلوي المزمن يظهر بعد ٥-١٠ سنوات من التعاطي المنتظم.'
+  }
+};
+
+function showOrgan(key) {
+  const d = organData[key];
+  const panel = document.getElementById('organ-panel');
+  const title = document.getElementById('organ-title');
+  const desc = document.getElementById('organ-desc');
+  panel.style.borderColor = d.color;
+  title.innerHTML = `<span>${d.icon}</span> ${d.title}`;
+  title.style.color = d.color;
+  desc.textContent = d.desc;
+  panel.style.background = `rgba(0,0,0,0.4)`;
+}
+
+
+/* ═══════════════════════════════
+   SCREEN 8 — SHARE
+═══════════════════════════════ */
+function shareVia(channel) {
+  const msg = document.getElementById('share-msg').value;
+  const appUrl = 'https://miraya-app.sa';
+  const text = (msg ? msg + '\n\n' : '') + 'جرّب تطبيق مرايا — شاهد مستقبلك قبل فوات الأوان:\n' + appUrl;
+
+  if (channel === 'wa') {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  } else if (channel === 'tw') {
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank');
+  } else if (channel === 'ig') {
+    const copied = document.getElementById('share-copied');
+    copied.textContent = '📸 انستغرام: انسخ الرابط وشاركه في ستوري!';
+    copied.classList.add('show');
+    navigator.clipboard.writeText(appUrl).catch(() => {});
+    setTimeout(() => copied.classList.remove('show'), 3000);
+  } else if (channel === 'copy') {
+    navigator.clipboard.writeText(appUrl).then(() => {
+      const copied = document.getElementById('share-copied');
+      copied.textContent = '✅ تم نسخ الرابط!';
+      copied.classList.add('show');
+      setTimeout(() => copied.classList.remove('show'), 2500);
+    }).catch(() => {
+      const copied = document.getElementById('share-copied');
+      copied.textContent = '🔗 الرابط: ' + appUrl;
+      copied.classList.add('show');
+      setTimeout(() => copied.classList.remove('show'), 3000);
+    });
+  }
+}
+
+
+/* ═══════════════════════════════
+   SCREEN 9 — QUIZ
+═══════════════════════════════ */
+const quizQuestions = [
+  {
+    q: 'هل شعرت يوماً أنك بحاجة لتقليل استخدام مادة معينة؟',
+    opts: ['لا، أبداً', 'أحياناً أفكر في ذلك', 'نعم، مرات عديدة', 'نعم وحاولت لكن صعب'],
+    scores: [0, 1, 2, 3]
+  },
+  {
+    q: 'هل انتقدك أحد بسبب استخدامك لمادة ما وأزعجك ذلك؟',
+    opts: ['لا، لم يحدث', 'حدث مرة أو مرتين', 'نعم وأزعجني', 'نعم وكذبت عليهم'],
+    scores: [0, 1, 2, 3]
+  },
+  {
+    q: 'هل شعرت بالذنب أو الندم بعد الاستخدام؟',
+    opts: ['لا أبداً', 'نادراً', 'أحياناً', 'دائماً تقريباً'],
+    scores: [0, 1, 2, 3]
+  },
+  {
+    q: 'هل احتجت يوماً مادة في الصباح للشعور بالارتياح أو لمواجهة اليوم؟',
+    opts: ['لا، أبداً', 'فكرت في ذلك', 'نعم أحياناً', 'نعم بشكل منتظم'],
+    scores: [0, 1, 3, 5]
+  }
+];
+
+let quizStep = 0;
+let quizScores = [null, null, null, null];
+
+function renderQuestion() {
+  const qWrap = document.getElementById('quiz-q-wrap');
+  const q = quizQuestions[quizStep];
+  const arabicNums = ['١','٢','٣','٤'];
+  const arabicLetters = ['أ','ب','ج','د'];
+
+  qWrap.style.animation = 'none';
+  qWrap.offsetHeight;
+  qWrap.style.animation = '';
+
+  qWrap.innerHTML = `
+    <div class="quiz-q-num">السؤال ${arabicNums[quizStep]} من ٤</div>
+    <div class="quiz-q-text">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((opt, i) => `
+        <button class="quiz-option ${quizScores[quizStep] === i ? 'selected' : ''}" onclick="selectOption(${i})">
+          <div class="quiz-option-num">${arabicLetters[i]}</div>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  // update progress
+  const pct = Math.round((quizStep / quizQuestions.length) * 100);
+  document.getElementById('quiz-fill').style.width = pct + '%';
+  document.getElementById('q-step-label').textContent = `السؤال ${arabicNums[quizStep]} من ٤`;
+  document.getElementById('q-pct').textContent = pct + '٪';
+
+  // next btn state
+  const btn = document.getElementById('quiz-next-btn');
+  if (quizScores[quizStep] !== null) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+    btn.textContent = quizStep < quizQuestions.length - 1 ? 'التالي ←' : 'عرض النتيجة ✓';
+  } else {
+    btn.style.opacity = '0.4';
+    btn.style.pointerEvents = 'none';
+  }
+}
+
+function selectOption(idx) {
+  quizScores[quizStep] = idx;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (quizStep < quizQuestions.length - 1) {
+    quizStep++;
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  const total = quizScores.reduce((sum, si, qi) => {
+    return sum + (si !== null ? quizQuestions[qi].scores[si] : 0);
+  }, 0);
+
+  document.getElementById('quiz-q-wrap').style.display = 'none';
+  document.getElementById('quiz-footer').style.display = 'none';
+  document.getElementById('quiz-fill').style.width = '100%';
+  document.getElementById('q-pct').textContent = '١٠٠٪';
+  document.getElementById('q-step-label').textContent = 'اكتمل الاختبار';
+
+  let level, emoji, title, desc, factors, btnColor;
+
+  if (total <= 3) {
+    level = 'low'; emoji = '✅';
+    title = 'لا يوجد خطر ظاهر';
+    desc = 'إجاباتك لا تشير إلى وجود مشكلة. استمر في وعيك وحافظ على أسلوب حياة صحي.';
+    factors = [
+      { icon: '🌟', text: '<strong>استمر</strong> في نهجك الصحي الحالي' },
+      { icon: '👥', text: '<strong>ساعد</strong> من حولك بمشاركة هذا التطبيق' },
+    ];
+    btnColor = 'var(--green)';
+  } else if (total <= 7) {
+    level = 'mid'; emoji = '⚠️';
+    title = 'مستوى تحذيري';
+    desc = 'إجاباتك تشير إلى بعض الأنماط التي تستحق الانتباه. التحدث مع متخصص الآن أسهل بكثير من لاحقاً.';
+    factors = [
+      { icon: '💬', text: '<strong>تحدث</strong> مع شخص تثق به عن مشاعرك' },
+      { icon: '🏥', text: '<strong>استشر</strong> متخصصاً لتقييم وضعك بدقة أكبر' },
+      { icon: '📱', text: '<strong>احفظ</strong> رقم خط الدعم: 920 033 955' },
+    ];
+    btnColor = 'var(--gold)';
+  } else {
+    level = 'high'; emoji = '🆘';
+    title = 'يحتاج اهتماماً فورياً';
+    desc = 'إجاباتك تشير إلى مستوى يستدعي التدخل المتخصص. طلب المساعدة الآن هو القرار الأذكى والأشجع.';
+    factors = [
+      { icon: '📞', text: '<strong>اتصل الآن</strong> بخط الدعم: 920 033 955' },
+      { icon: '🤝', text: '<strong>أخبر</strong> شخصاً تثق به بما تمر به' },
+      { icon: '🏥', text: '<strong>تواصل</strong> مع أقرب مركز تأهيل لك' },
+    ];
+    btnColor = 'var(--red)';
+  }
+
+  const resultDiv = document.getElementById('quiz-result');
+  resultDiv.classList.add('show');
+  resultDiv.innerHTML = `
+    <div class="result-ring-wrap">
+      <div class="result-ring ${level}">
+        <span style="font-size:36px;">${emoji}</span>
+        <span class="result-level">${level === 'low' ? 'منخفض' : level === 'mid' ? 'تحذيري' : 'مرتفع'}</span>
+      </div>
+    </div>
+    <div class="result-title">${title}</div>
+    <div class="result-desc">${desc}</div>
+    <div class="result-factors">
+      ${factors.map(f => `
+        <div class="result-factor">
+          <div class="factor-icon">${f.icon}</div>
+          <div class="factor-text">${f.text}</div>
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn-primary" onclick="goTo('s5')" style="background:${btnColor};margin-bottom:10px;">
+      🤝 طلب المساعدة الآن
+    </button>
+    <button class="btn-ghost" onclick="restartQuiz()">↺ إعادة الاختبار</button>
+  `;
+}
+
+function restartQuiz() {
+  quizStep = 0;
+  quizScores = [null, null, null, null];
+  document.getElementById('quiz-q-wrap').style.display = 'block';
+  document.getElementById('quiz-footer').style.display = 'block';
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-result').innerHTML = '';
+  renderQuestion();
+}
+
+// init quiz on first load
+renderQuestion();
+</script>
+</body>
+</html>
